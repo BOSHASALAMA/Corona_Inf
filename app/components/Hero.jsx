@@ -1,25 +1,44 @@
+'use client'
 import { Button } from '@/components/ui/button'
 import React from 'react'
+import { BackgroundBeamsWithCollision } from "@/components/ui/background-beams-with-collision";
+import { TypeAnimation } from 'react-type-animation';
+import Link from 'next/link';
+
 
 export default function Hero() {
   return (
 
-<div className="grid lg:grid-cols-[250px_auto] mt-10 bg-white w-full ">
+<div className="grid lg:grid-cols-[250px_auto] mt-10 bg-white w-full h-[90vh]  " >
 <div></div>
-    <div className=" mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
-      <div className="hidden sm:mb-8 sm:flex sm:justify-center">
-        <div className="relative rounded-full px-3 py-1 text-sm/6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
-          Announcing our next round of funding. <a href="#" className="font-semibold text-indigo-600"><span aria-hidden="true" className="absolute inset-0"></span>Read more <span aria-hidden="true">&rarr;</span></a>
+
+    <div className="hero"  >
+          <BackgroundBeamsWithCollision className='w-full'>
+      <h2 className="text-2xl relative z-20 md:text-4xl lg:text-7xl font-bold text-center text-purple-400 dark:text-white font-sans tracking-tight">
+        Corona Virus Inf Data?{" "}
+        <div className="relative mx-auto  w-max [filter:drop-shadow(0px_1px_3px_rgba(27,_37,_80,_0.14))] flex flex-cp">
+          <div className="relative bg-clip-text text-transparent bg-no-repeat bg-gradient-to-r from-purple-500 via-violet-500 to-pink-500 py-4">
+            <p className="text-lg md:text-xl">
+              <TypeAnimation
+                sequence={[
+        // Same substring at the start will only be typed out once, initially
+        'Exploring Countries',
+        1000, // wait 1s before replacing "Mice" with "Hamsters"
+        'Go to Information page',
+        1000,
+       
+      ]}
+      wrapper="span"
+      speed={50}
+      style={{ fontSize: '2em', display: 'inline-block' }}
+      repeat={Infinity}
+    /></p>
+          </div>
         </div>
-      </div>
-      <div className="text-center">
-        <h1 className="text-5xl font-semibold tracking-tight text-balance text-gray-900 sm:text-7xl">Corona Virus Data Research</h1>
-        <p className="mt-8 text-lg font-medium text-pretty text-gray-500 sm:text-xl/8">Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat.</p>
-        <div className="mt-10 flex items-center justify-center gap-x-6">
-<Button>Get started</Button>
-          <a href="#" className="text-sm/6 font-semibold text-gray-900">Learn more <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
+        <Link href='/information'> <Button className='mt-5' ><span>G e t</span>s t a r t e d</Button></Link>
+
+      </h2>
+    </BackgroundBeamsWithCollision>
     </div>
   
   </div>

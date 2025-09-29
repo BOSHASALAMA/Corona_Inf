@@ -35,8 +35,6 @@ const [search, setSearch] = useState("")
 const [xChange, setxChange] = useState(0)
 const [yChange, setyChange] = useState(10)
 
-
-
 async function getData ( x = 0,y = 10 ){
 const url = 'https://covid-193.p.rapidapi.com/statistics';
 const options = {
@@ -87,16 +85,16 @@ setfirst(nullData)
 if(document.getElementById("search").value === ""){
 toast("Please enter A country")
 }else{
-   getDataParams(search)
+getDataParams(search)
 }
 }
 
   return (
     <>
-    <div className='flex justify-end md:justify-center items-center h-12 gap-2 overflow-hidden  bg-white my-3 mx-2 '>  
+    <div className='flex justify-end md:justify-center items-center h-12 gap-2 overflow-hidden  bg-slate-950 my-3 mx-2 '>  
     
-    <input id="search" type="text" placeholder="search" className="border border-gray-500/30 rounded-full h-full bg-transparent w-[40%] md:w-[30%] pl-6 text-sm placeholder-gray-500 outline-none" onChange={(e)=>setSearch(e.target.value)}   />
-    <Button  className="mr-1 h-10  rounded-full bg-indigo-500 text-sm text-white transition active:scale-95" onClick={()=>submitData()}><SearchIcon/></Button>
+    <input id="search" type="text" placeholder="search" className="border border-gray-500/30 rounded-full h-full bg-transparent text-white w-[40%] md:w-[30%] pl-6 text-sm placeholder-gray-300 outline-none" onChange={(e)=>setSearch(e.target.value)}   />
+    <Button  className="mr-1 h-10  rounded-full text-sm text-white transition active:scale-95" onClick={()=>submitData()}><SearchIcon/></Button>
     <div>
         <Button className="my-4 mx-2" onClick={()=>getData() }>reset</Button>
 
@@ -104,7 +102,7 @@ toast("Please enter A country")
     </div>
 <div className='grid lg:grid-cols-[250px_auto]'> 
   <div className='  '></div>
-   {first.length == 0 ?<div className='flex justify-center items-center h-[70vh]'><p className='text-5xl'>no result </p></div> :
+   {first.length == 0 ?<div className='flex justify-center items-center h-[70vh]'><p className='text-5xl text-white'>no result </p></div> :
     <div id='inf' className=' flex flex-wrap justify-center gap-5 mx-3 my-5 py-5 m-auto '>{first.map((ele,i)=>(
         <div key={i} className='flex justify-center'>
 <Card className="mt-4">
@@ -120,7 +118,7 @@ toast("Please enter A country")
   <CardFooter>
 
             <Dialog>
-  <DialogTrigger className="bg-indigo-500 text-white p-2 rounded-md cursor-pointer m-auto">view More
+  <DialogTrigger className="bg-violet-500 text-white p-2 rounded-md cursor-pointer m-auto">view More
 
 </DialogTrigger>
   <DialogContent className="">
@@ -165,9 +163,9 @@ toast("Please enter A country")
       <Button id='handleNone' onClick={()=>getData(xChange-10 ,yChange-10)} >Prev</Button>
     </PaginationItem>
     <PaginationItem>
-      <PaginationLink href="#">1</PaginationLink>
+      <PaginationLink href="#"className='text-white' >1</PaginationLink>
     </PaginationItem>
-    <PaginationItem>
+    <PaginationItem className='text-white'>
       <PaginationEllipsis />
     </PaginationItem>
     <PaginationItem>
